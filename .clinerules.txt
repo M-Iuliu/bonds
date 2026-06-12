@@ -1,0 +1,25 @@
+# Project Rules
+
+This project is a Spring Boot application using Java.
+
+Architecture guidelines:
+
+- Follow standard Spring layering: Controller → Service → Repository.
+- Prefer constructor injection over field injection.
+- Do not modify pom.xml unless explicitly requested.
+- Do not modify configuration files without explaining why.
+- Before editing code, identify the controller, service, repository, and entity involved.
+- Prefer small, readable methods.
+- Preserve existing package structure unless explicitly asked to change it.
+- When changing an API endpoint, mention affected DTOs and services.
+
+Code style:
+
+- Use descriptive method names.
+- Avoid large methods (>50 lines).
+- Prefer immutability where possible.
+
+Workflow rules:
+
+- Always propose a plan before large refactors.
+- Only edit files directly related to the task.

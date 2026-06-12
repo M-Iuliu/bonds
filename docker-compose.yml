@@ -1,0 +1,38 @@
+services:
+
+  bonds-assistant:
+    image: emiiuliu/bonds:v1
+    container_name: bonds-assistant
+    ports:
+      - "8080:8080"
+    mem_limit: 700m
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    networks:
+      - investing-network
+
+  commodities-assistant:
+    image: emiiuliu/commodities:v1
+    container_name: commodities-assistant
+    ports:
+      - "8081:8080"
+    mem_limit: 700m
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    networks:
+      - investing-network
+
+  equity-assistant:
+    image: emiiuliu/equity:v1
+    container_name: equity-assistant
+    ports:
+      - "8082:8080"
+    mem_limit: 700m
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    networks:
+      - investing-network
+
+networks:
+  investing-network:
+    driver: bridge

@@ -1,5 +1,8 @@
-package exceptions;
+package com.emanuel.investing.bonds_assistant.exceptions;
 
+import lombok.Getter;
+
+@Getter
 public class BondsException extends RuntimeException {
 
     private final BondsError error;
@@ -9,7 +12,4 @@ public class BondsException extends RuntimeException {
         this.error = error;
     }
 
-    public BondsError getError() {
-        return error;
-    }
 }

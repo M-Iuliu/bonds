@@ -1,0 +1,5 @@
+app:
+  env: qa
+
+build:
+  version: "2.0"
