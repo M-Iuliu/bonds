@@ -1,67 +1,80 @@
 package com.emanuel.investing.bonds_assistant.config;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 
 import java.math.BigDecimal;
 import java.util.List;
 
+@Getter
+@Setter
+@RefreshScope
 @ConfigurationProperties(prefix = "bonds")
-public record BondsProperties(
-        Defaults defaults,
-        Settlement settlement,
-        Limits limits,
-        Supported supported
-) {
+public class BondsProperties {
 
-    public record Defaults(
-            String currency,
-            Integer couponFrequency,
-            String dayCountConvention,
-            Integer cleanPriceScale,
-            Integer yieldScale,
-            String roundingMode
-    ) {
+    private Defaults defaults;
+    private Settlement settlement;
+    private Limits limits;
+    private Supported supported;
+
+    @Getter
+    @Setter
+    public static class Defaults {
+        private String currency;
+        private Integer couponFrequency;
+        private String dayCountConvention;
+        private Integer cleanPriceScale;
+        private Integer yieldScale;
+        private String roundingMode;
     }
 
-    public record Settlement(
-            Integer defaultDays,
-            Rules rules
-    ) {
+    @Getter
+    @Setter
+    public static class Settlement {
+        private Integer defaultDays;
+        private Rules rules;
 
-        public record Rules(
-                MarketRule us,
-                RegionalRule eu,
-                RegionalRule uk
-        ) {
+        @Getter
+        @Setter
+        public static class Rules {
+            private MarketRule us;
+            private RegionalRule eu;
+            private RegionalRule uk;
         }
 
-        public record MarketRule(
-                Integer government,
-                Integer corporate,
-                Integer municipal
-        ) {
+        @Getter
+        @Setter
+        public static class MarketRule {
+            private Integer government;
+            private Integer corporate;
+            private Integer municipal;
         }
 
-        public record RegionalRule(
-                Integer all
-        ) {
+        @Getter
+        @Setter
+        public static class RegionalRule {
+            private Integer all;
         }
     }
 
-    public record Limits(
-            BigDecimal minCleanPrice,
-            BigDecimal maxCleanPrice,
-            BigDecimal minCouponRate,
-            BigDecimal maxCouponRate,
-            BigDecimal minFaceValue,
-            BigDecimal maxFaceValue
-    ) {
+    @Getter
+    @Setter
+    public static class Limits {
+        private BigDecimal minCleanPrice;
+        private BigDecimal maxCleanPrice;
+        private BigDecimal minCouponRate;
+        private BigDecimal maxCouponRate;
+        private BigDecimal minFaceValue;
+        private BigDecimal maxFaceValue;
     }
 
-    public record Supported(
-            List<Integer> couponFrequencies,
-            List<String> dayCountConventions,
-            List<String> currencies
-    ) {
+    @Getter
+    @Setter
+    public static class Supported {
+        private List<Integer> couponFrequencies;
+        private List<String> dayCountConventions;
+        private List<String> currencies;
     }
 }

@@ -18,6 +18,47 @@ mvnw.cmd spring-boot:run
 
 Base URL (context path): `http://localhost:8080/api`
 
+## Runbook: Config Server + profile-uri
+
+Configuratia pentru profilele `dev`, `qa`, `prod` este externalizata in Config Server, cu fisiere in stil:
+
+- `configserver/bonds-assistant-dev.yml`
+- `configserver/bonds-assistant-qa.yml`
+- `configserver/bonds-assistant-prod.yml`
+
+Cheia de mapare este `spring.application.name=bonds-assistant`, care trebuie sa fie prefixul fisierelor din config repo.
+
+### 1) Pornire Config Server
+
+Asigura-te ca serverul de config ruleaza pe `http://localhost:8071` si expune repository-ul GitHub (sau folder-ul local `configserver`) care contine fisierele de mai sus.
+
+### 2) Pornire microserviciu pe profil remote
+
+```bat
+mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+Pentru celelalte profile, schimba `dev` cu `qa` sau `prod`.
+
+### 3) Fallback controlat pentru local
+
+Implicit, serviciul porneste cu profilul `local` (`SPRING_PROFILES_ACTIVE` default), folosind `src/main/resources/application-local.yml`.
+
+```bat
+mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=local
+```
+
+`spring.config.import=optional:configserver:http://localhost:8071` mentine fallback-ul local chiar daca Config Server nu este disponibil.
+
+### 4) Debugging configuratie
+
+Endpoint-uri actuator utile:
+
+- `GET /api/actuator/health`
+- `GET /api/actuator/env`
+
+Pentru refresh distribuit este inclus Spring Cloud Bus (`spring-cloud-starter-bus-amqp`), deci este necesar un broker RabbitMQ in mediile unde se foloseste bus refresh.
+
 ## Swagger & API Docs
 
 **Local (Maven):**
@@ -86,4 +127,3 @@ Then access: `http://localhost:9000/api/swagger-ui.html`
 ```bat
 mvnw.cmd test
 ```
-
