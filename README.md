@@ -22,11 +22,14 @@ Base URL (context path): `http://localhost:8080/api`
 
 Configuratia pentru profilele `dev`, `qa`, `prod` este externalizata in Config Server, cu fisiere in stil:
 
+- `configserver/common-config.yml`
 - `configserver/bonds-assistant-dev.yml`
 - `configserver/bonds-assistant-qa.yml`
 - `configserver/bonds-assistant-prod.yml`
 
-Cheia de mapare este `spring.application.name=bonds-assistant`, care trebuie sa fie prefixul fisierelor din config repo.
+`common-config.yml` contine setarile comune, iar fisierul specific mediului pastreaza doar valorile care se schimba intre `dev`, `qa` si `prod`.
+
+Cheia de mapare este `spring.application.name=bonds-assistant`, iar in Docker Compose mai este setat si `spring.cloud.config.name=common-config,bonds-assistant` ca sa incarce ambele surse.
 
 ### 1) Pornire Config Server
 

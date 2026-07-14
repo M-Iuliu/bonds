@@ -10,15 +10,18 @@ spring:
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher
+
   datasource:
     url: jdbc:h2:mem:testdb
     driver-class-name: org.h2.Driver
     username: sa
     password: ""
+
   h2:
     console:
       enabled: true
       path: /h2-console
+
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
@@ -32,7 +35,7 @@ springdoc:
     path: /swagger-ui.html
 
 build:
-  version: "1.0"
+  version: "1.0-local"
 
 bonds:
   defaults:
@@ -42,6 +45,7 @@ bonds:
     clean-price-scale: 6
     yield-scale: 6
     rounding-mode: HALF_UP
+
   settlement:
     default-days: 2
     rules:
@@ -53,6 +57,7 @@ bonds:
         all: 2
       uk:
         all: 2
+
   limits:
     min-clean-price: 0.000001
     max-clean-price: 1000
@@ -60,7 +65,18 @@ bonds:
     max-coupon-rate: 1
     min-face-value: 0.01
     max-face-value: 1000000000
+
   supported:
     coupon-frequencies: [1, 2, 4]
     day-count-conventions: [ACT_360, THIRTY_360, ACT_ACT]
     currencies: [EUR, USD, RON]
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+  endpoints:
+    web:
+      exposure:
+        include: "*"
